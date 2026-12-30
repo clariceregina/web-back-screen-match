@@ -4,6 +4,7 @@ import br.com.alura.screenmatch.dto.DtoSeries;
 import br.com.alura.screenmatch.service.SeriesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -29,5 +30,10 @@ public class SeriesController {
     @GetMapping("/releases")
     public List<DtoSeries> getReleases() {
         return service.getReleases();
+    }
+
+    @GetMapping("/{id}")
+    public DtoSeries getById(@PathVariable Long id) {
+        return service.getById(id);
     }
 }
