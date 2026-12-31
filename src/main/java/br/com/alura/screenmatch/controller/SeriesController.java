@@ -1,5 +1,6 @@
 package br.com.alura.screenmatch.controller;
 
+import br.com.alura.screenmatch.dto.DtoEpisodes;
 import br.com.alura.screenmatch.dto.DtoSeries;
 import br.com.alura.screenmatch.service.SeriesService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,4 +37,10 @@ public class SeriesController {
     public DtoSeries getById(@PathVariable Long id) {
         return service.getById(id);
     }
+
+    @GetMapping("/{id}/seasons/all")
+    public List<DtoEpisodes> getAllSeasons(@PathVariable Long id) {
+        return service.getAllSeasons(id);
+    }
+
 }
